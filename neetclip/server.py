@@ -1,4 +1,4 @@
-# Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+# NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 """Local panel server. Stdlib only, binds localhost by default."""
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _job_runner(job_id: str, payload: dict) -> None:
             payload["source"], count=int(payload.get("count", 3)),
             min_len=float(payload.get("min", 20)),
             max_len=float(payload.get("max", 60)),
-            style=payload.get("style", "sorot"),
+            style=payload.get("style", "neetclip"),
             layout=payload.get("layout", "blur"),
             captions=bool(payload.get("captions", True)),
             mode=payload.get("mode", "balanced"),
@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/health":
-            return self._json({"app": "sorot", "version": __version__})
+            return self._json({"app": "neetclip", "version": __version__})
         if path.startswith("/api/jobs/"):
             job = JOBS.get(path.split("/")[-1])
             return self._json(job or {"error": "no such job"},
@@ -125,8 +125,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(host: str = "127.0.0.1", port: int = 8795) -> None:
-    token = os.environ.get("SOROT_HOST")
+    token = os.environ.get("NEETCLIP_HOST")
     host = token or host
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"Sorot panel http://{host}:{port}")
+    print(f"NeetClip panel http://{host}:{port}")
     server.serve_forever()

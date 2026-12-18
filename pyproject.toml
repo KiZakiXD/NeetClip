@@ -1,9 +1,9 @@
 [project]
-name = "sorot"
+name = "neetclip"
 version = "1.0.0"
 description = "Paste a link, get captioned 9:16 clips. Local, free, no account."
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-sorot = "sorot.cli:main"
+neetclip = "neetclip.cli:main"

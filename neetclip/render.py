@@ -1,4 +1,4 @@
-# Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+# NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 """Render 9:16 clips with burned karaoke captions via ffmpeg."""
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from .signals import Cue, Moment
 
 STYLES = {
     # name: (font size, primary, highlight, outline) ASS colors &HAABBGGRR
-    "sorot": (64, "&H00FFFFFF", "&H0000E5FF", "&H00000000"),
+    "neetclip": (64, "&H00FFFFFF", "&H0000E5FF", "&H00000000"),
     "impact": (72, "&H00FFFFFF", "&H0000FFFF", "&H00000000"),
     "clean": (52, "&H00FFFFFF", "&H00B3F36A", "&H80000000"),
     "hormozi": (68, "&H0000FFFF", "&H000000FF", "&H00000000"),
@@ -27,9 +27,9 @@ def _ass_time(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_ass(moment: Moment, style: str = "sorot",
+def build_ass(moment: Moment, style: str = "neetclip",
               title_seconds: float = 5.0) -> str:
-    size, primary, highlight, outline = STYLES.get(style, STYLES["sorot"])
+    size, primary, highlight, outline = STYLES.get(style, STYLES["neetclip"])
     lines = [
         "[Script Info]",
         "ScriptType: v4.00+",
@@ -71,7 +71,7 @@ def build_ass(moment: Moment, style: str = "sorot",
 
 
 def render_clip(source: str, moment: Moment, out_path: Path,
-                style: str = "sorot", layout: str = "blur", captions: bool = True,
+                style: str = "neetclip", layout: str = "blur", captions: bool = True,
                 heading_seconds: float = 5.0) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ass_path = out_path.with_suffix(".ass")

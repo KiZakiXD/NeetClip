@@ -1,4 +1,4 @@
-// Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+// NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 //! Moment-scoring engine. The Python shell feeds signals in and
 //! reads ranked windows out; all the per-second math lives here
 //! so a 3-hour VOD scores in milliseconds with no runtime deps.
@@ -108,7 +108,7 @@ fn main() {
     let mut lines = input.lines();
     let head: Vec<&str> = lines.next().unwrap_or("").split_whitespace().collect();
     if head.len() < 5 {
-        eprintln!("sorot-core: bad header");
+        eprintln!("neetclip-core: bad header");
         std::process::exit(2);
     }
     let duration: f64 = head[0].parse().unwrap_or(0.0);

@@ -1,9 +1,9 @@
 [package]
-name = "sorot-core"
+name = "neetclip-core"
 version = "1.0.0"
 edition = "2021"
 license = "MIT"
-description = "Sorot moment-scoring engine"
+description = "NeetClip moment-scoring engine"
 
 [profile.release]
 opt-level = 3

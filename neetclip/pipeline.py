@@ -1,4 +1,4 @@
-# Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+# NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 """Job pipeline: fetch -> signals -> moments -> render.
 
 Sources: a local file, or a URL handled by yt-dlp (YouTube,
@@ -23,7 +23,7 @@ from .render import render_clip, srt_for, vtt_for
 from .signals import (Moment, audio_energy, duration_of, find_moments,
                       parse_subtitles, scene_cuts)
 
-DATA = Path(os.environ.get("SOROT_DATA", "data"))
+DATA = Path(os.environ.get("NEETCLIP_DATA", "data"))
 
 
 def _run(cmd: list[str]) -> subprocess.CompletedProcess:
@@ -72,9 +72,9 @@ def local_subtitles(video: Path) -> str:
 
 def llm_title(moment: Moment) -> None:
     """Optional: title + hook from any OpenAI-compatible endpoint."""
-    base = os.environ.get("SOROT_LLM_BASE_URL")
-    key = os.environ.get("SOROT_LLM_API_KEY")
-    model = os.environ.get("SOROT_LLM_MODEL")
+    base = os.environ.get("NEETCLIP_LLM_BASE_URL")
+    key = os.environ.get("NEETCLIP_LLM_API_KEY")
+    model = os.environ.get("NEETCLIP_LLM_MODEL")
     transcript = " ".join(c.text for c in moment.cues)[:1500]
     if not (base and model and transcript):
         if transcript:
@@ -106,7 +106,7 @@ def llm_title(moment: Moment) -> None:
 
 
 def make_clips(source: str, *, count: int = 3, min_len: float = 20,
-               max_len: float = 60, style: str = "sorot",
+               max_len: float = 60, style: str = "neetclip",
                layout: str = "blur", captions: bool = True, mode: str = "balanced",
                quality: int = 1080, section: str = "", heading: float = 5.0,
                job_id: str | None = None, log=lambda msg: None) -> dict:

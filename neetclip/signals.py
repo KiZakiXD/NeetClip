@@ -1,4 +1,4 @@
-# Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+# NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 """Moment scoring: audio energy, scene cuts, transcript keywords.
 
 Audio-first like the fast clippers: we never decode the whole
@@ -125,10 +125,10 @@ def duration_of(path: str) -> float:
 
 def _rust_moments(duration, energy, cues, cuts, count, min_len, max_len, mode):
     """Score with the Rust engine when built; None means fall back."""
-    binary = os.environ.get("SOROT_CORE") or shutil.which("sorot-core")
+    binary = os.environ.get("NEETCLIP_CORE") or shutil.which("neetclip-core")
     if not binary:
         candidate = (Path(__file__).resolve().parent.parent
-                     / "rust/sorot-core/target/release/sorot-core")
+                     / "rust/neetclip-core/target/release/neetclip-core")
         binary = str(candidate) if candidate.exists() else None
     if not binary:
         return None

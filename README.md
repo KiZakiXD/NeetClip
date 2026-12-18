@@ -1,11 +1,11 @@
-<p align="center"><img src="brand/logo.svg" width="420" alt="Sorot"></p>
+<p align="center"><img src="brand/logo.svg" width="420" alt="NeetClip"></p>
 
-# Sorot
+# NeetClip
 
 Paste a link, get captioned 9:16 clips. Runs on your machine,
 no account, no subscription, nothing uploaded.
 
-Built for streamers and editors who clip long VODs: Sorot scores
+Built for streamers and editors who clip long VODs: NeetClip scores
 every second of a video, picks the moments most likely to land,
 and renders vertical clips with karaoke captions and a title.
 
@@ -15,9 +15,9 @@ Needs Python 3.10+ and `ffmpeg` on PATH. Links also need
 [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
 
 ```bash
-git clone https://github.com/KiZakiXD/Sorot.git
-cd Sorot
-python3 -m sorot serve
+git clone https://github.com/KiZakiXD/NeetClip.git
+cd NeetClip
+python3 -m neetclip serve
 ```
 
 Panel: http://127.0.0.1:8795 — paste a YouTube / Twitch / Kick
@@ -28,8 +28,8 @@ that moment won, MP4 and SRT download.
 CLI works too:
 
 ```bash
-python3 -m sorot clip "https://youtube.com/watch?v=..." --count 3 --min 20 --max 60
-python3 -m sorot clip ./vod.mp4 --style hormozi --layout crop
+python3 -m neetclip clip "https://youtube.com/watch?v=..." --count 3 --min 20 --max 60
+python3 -m neetclip clip ./vod.mp4 --style hormozi --layout crop
 ```
 
 ## How it finds moments
@@ -49,7 +49,7 @@ inside your min/max length. Moment mix (`balanced`, `action`,
 `dialogue`) reweights the signals. Rendering is 1080x1920 with
 five layouts — blurred fill, center crop, facecam-top split,
 facecam corner, facecam circle — burned karaoke captions in six
-styles (`sorot`, `impact`, `clean`, `hormozi`, `neon`,
+styles (`neetclip`, `impact`, `clean`, `hormozi`, `neon`,
 `mrbeast`), an opening title (0-60 s), SRT and WebVTT exported
 next to each clip.
 
@@ -72,9 +72,9 @@ compat, whatever you already use — and it writes a title + hook
 in the transcript's language:
 
 ```bash
-SOROT_LLM_BASE_URL=http://127.0.0.1:11434/v1 \
-SOROT_LLM_MODEL=llama3.1 \
-python3 -m sorot serve
+NEETCLIP_LLM_BASE_URL=http://127.0.0.1:11434/v1 \
+NEETCLIP_LLM_MODEL=llama3.1 \
+python3 -m neetclip serve
 ```
 
 The model only writes words. It never decides what gets clipped.
@@ -83,11 +83,11 @@ The model only writes words. It never decides what gets clipped.
 
 | Variable | Default | What |
 |---|---|---|
-| `SOROT_DATA` | `./data` | jobs, uploads, rendered clips |
-| `SOROT_HOST` | `127.0.0.1` | panel bind host |
-| `SOROT_LLM_BASE_URL` | — | OpenAI-compatible base URL |
-| `SOROT_LLM_API_KEY` | — | key for that endpoint, if it needs one |
-| `SOROT_LLM_MODEL` | — | model name |
+| `NEETCLIP_DATA` | `./data` | jobs, uploads, rendered clips |
+| `NEETCLIP_HOST` | `127.0.0.1` | panel bind host |
+| `NEETCLIP_LLM_BASE_URL` | — | OpenAI-compatible base URL |
+| `NEETCLIP_LLM_API_KEY` | — | key for that endpoint, if it needs one |
+| `NEETCLIP_LLM_MODEL` | — | model name |
 
 ## Straight talk about limits
 
@@ -105,11 +105,11 @@ The model only writes words. It never decides what gets clipped.
 ## Layout
 
 ```text
-sorot/signals.py    loudness, scene cuts, keywords, moment picking
-rust/sorot-core/    the same scoring engine in Rust (optional)
-sorot/render.py     9:16 render, ASS karaoke captions, SRT export
-sorot/pipeline.py   fetch (yt-dlp) -> score -> render
-sorot/server.py     local panel server, stdlib only
+neetclip/signals.py    loudness, scene cuts, keywords, moment picking
+rust/neetclip-core/    the same scoring engine in Rust (optional)
+neetclip/render.py     9:16 render, ASS karaoke captions, SRT export
+neetclip/pipeline.py   fetch (yt-dlp) -> score -> render
+neetclip/server.py     local panel server, stdlib only
 panel/              the panel UI
 tests/              pytest suite (synthetic video included)
 ```
@@ -118,12 +118,12 @@ Zero Python dependencies. MIT license.
 
 ## Rust engine
 
-The per-second scoring math also lives in `rust/sorot-core`, a
+The per-second scoring math also lives in `rust/neetclip-core`, a
 365 KB stripped binary with no runtime dependencies. Build it
-and Sorot uses it automatically (Python fallback otherwise):
+and NeetClip uses it automatically (Python fallback otherwise):
 
 ```bash
-cd rust/sorot-core && cargo build --release
+cd rust/neetclip-core && cargo build --release
 ```
 
 A 3-hour VOD scores in milliseconds either way; the Rust path

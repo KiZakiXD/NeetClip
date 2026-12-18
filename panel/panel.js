@@ -1,4 +1,4 @@
-// Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+// NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 const $ = id => document.getElementById(id);
 async function sourceValue() {
   const file = $("file").files[0];

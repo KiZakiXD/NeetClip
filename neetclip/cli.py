@@ -1,4 +1,4 @@
-# Sorot — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
+# NeetClip — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd)
 import argparse
 import json
 
@@ -7,7 +7,7 @@ from .server import serve
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="sorot")
+    parser = argparse.ArgumentParser(prog="neetclip")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     clip = sub.add_parser("clip", help="make clips from a URL or file")
@@ -15,8 +15,8 @@ def main():
     clip.add_argument("--count", type=int, default=3)
     clip.add_argument("--min", type=float, default=20, dest="min_len")
     clip.add_argument("--max", type=float, default=60, dest="max_len")
-    clip.add_argument("--style", default="sorot",
-                      choices=["sorot", "impact", "clean", "hormozi", "neon", "mrbeast"])
+    clip.add_argument("--style", default="neetclip",
+                      choices=["neetclip", "impact", "clean", "hormozi", "neon", "mrbeast"])
     clip.add_argument("--layout", default="blur", choices=["blur", "crop", "split", "corner", "circle"])
     clip.add_argument("--no-captions", action="store_true")
     clip.add_argument("--mode", default="balanced",
@@ -31,7 +31,7 @@ def main():
     web.add_argument("--port", type=int, default=8795)
 
     args = parser.parse_args()
-    print("Sorot — maintained by @kizakixd")
+    print("NeetClip — maintained by @kizakixd")
     if args.cmd == "serve":
         serve(args.host, args.port)
     else:
