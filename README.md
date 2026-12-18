@@ -130,4 +130,9 @@ A 3-hour VOD scores in milliseconds either way; the Rust path
 just keeps the hot loop out of the interpreter.
 
 ---
-by @kizakixd · github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd
+
+**Maintained by [@kizakixd](https://github.com/KiZakiXD)**
+
+[GitHub](https://github.com/KiZakiXD) ·
+[Instagram](https://instagram.com/iamkizakixd) ·
+[Telegram](https://t.me/kizakixd)

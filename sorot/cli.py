@@ -31,8 +31,7 @@ def main():
     web.add_argument("--port", type=int, default=8795)
 
     args = parser.parse_args()
-    print("Sorot — by @kizakixd · github.com/KiZakiXD · "
-          "instagram @iamkizakixd · telegram @kizakixd")
+    print("Sorot — maintained by @kizakixd")
     if args.cmd == "serve":
         serve(args.host, args.port)
     else:
