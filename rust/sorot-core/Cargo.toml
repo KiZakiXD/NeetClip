@@ -1,0 +1,11 @@
+[package]
+name = "sorot-core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Sorot moment-scoring engine"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

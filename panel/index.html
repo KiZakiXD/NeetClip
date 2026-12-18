@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorot — local clip maker</title>
+<link rel="stylesheet" href="panel.css"></head>
+<body>
+<aside>
+  <div class="brand"><span class="mark">S</span><div>Sorot<small>local clip maker</small></div></div>
+  <nav><a class="on" href="#">Make clips</a><a href="#how">How it scores</a><a href="#limits">Limits</a></nav>
+  <footer>@kizakixd<br>github.com/KiZakiXD<br>instagram @iamkizakixd<br>telegram @kizakixd</footer>
+</aside>
+<main>
+  <section class="tool">
+    <label>Video link (YouTube / Twitch / Kick) or pick a file
+      <div class="row"><input id="source" placeholder="https://youtube.com/watch?v=...">
+      <input type="file" id="file" accept="video/*"></div>
+    </label>
+    <div class="grid">
+      <label>Clips<input id="count" type="number" value="3" min="1" max="10"></label>
+      <label>Min seconds<input id="min" type="number" value="20" min="5"></label>
+      <label>Max seconds<input id="max" type="number" value="60" min="10"></label>
+      <label>Caption style<select id="style">
+        <option>sorot</option><option>impact</option>
+        <option>clean</option><option>hormozi</option><option>neon</option><option>mrbeast</option></select></label>
+      <label>Layout<select id="layout">
+        <option value="blur">blurred fill</option>
+        <option value="crop">center crop</option>
+        <option value="split">facecam top + gameplay</option>
+        <option value="corner">facecam corner</option>
+        <option value="circle">facecam circle</option></select></label>
+      <label>Moment mix<select id="mode">
+        <option>balanced</option><option>action</option>
+        <option>dialogue</option></select></label>
+      <label>Quality<select id="quality">
+        <option>720</option><option selected>1080</option>
+        <option>2160</option></select></label>
+      <label>Section only (long streams)<input id="section" placeholder="00:10:00-00:40:00"></label>
+      <label>Heading seconds<input id="heading" type="number" value="5" min="0" max="60"></label>
+      <label class="check"><input id="captions" type="checkbox" checked> burn captions</label>
+    </div>
+    <button id="go">Make clips</button>
+    <pre id="log"></pre>
+  </section>
+  <section id="results"></section>
+  <section id="transcript" hidden><h2>Transcript</h2>
+    <input id="tsearch" placeholder="search the transcript...">
+    <div id="tlist" class="mono"></div></section>
+  <section id="how"><h2>How it scores moments</h2>
+    <p>Audio first: loudness jumps against a rolling two-minute baseline,
+    caption keywords (Indonesian + English), scene cuts. Best non-overlapping
+    windows win, snapped to sentence boundaries. Optional local/remote LLM
+    writes the title and hook; without one the first sentence is used.</p></section>
+  <section id="limits"><h2>Limits, straight</h2>
+    <p>Needs ffmpeg on PATH; links also need yt-dlp. Captions come from the
+    source or an .srt/.vtt next to your file — no speech model is bundled.
+    Everything renders on this machine; nothing is uploaded.</p></section>
+</main>
+<script src="panel.js"></script>
+</body></html>
